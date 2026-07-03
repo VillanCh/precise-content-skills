@@ -1,0 +1,5 @@
+method,p95_latency_ms,accuracy
+Baseline,184,91.2
+Proposed,127,93.8
+Variant-A,151,92.9
+Variant-B,168,92.1

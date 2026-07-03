@@ -1,0 +1,5 @@
+model,mode,latency_ms,ci95
+Baseline,cold,184,8
+Proposed,cold,127,6
+Baseline,warm,121,5
+Proposed,warm,83,4

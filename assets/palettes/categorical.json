@@ -1,0 +1,26 @@
+{
+  "name": "precise-content categorical (color-blind accessible)",
+  "reference": "Okabe-Ito / Petroff; see design/colors.md",
+  "colors": [
+    { "order": 1, "name": "blue",           "hex": "#0072B2", "use": "primary method / main series" },
+    { "order": 2, "name": "vermillion",     "hex": "#D55E00", "use": "comparison / warning series" },
+    { "order": 3, "name": "bluish green",   "hex": "#009E73", "use": "third series / pass state" },
+    { "order": 4, "name": "reddish purple", "hex": "#CC79A7", "use": "fourth series" },
+    { "order": 5, "name": "orange",         "hex": "#E69F00", "use": "fifth series" },
+    { "order": 6, "name": "sky blue",       "hex": "#56B4E9", "use": "sixth series" },
+    { "order": 7, "name": "black",          "hex": "#000000", "use": "baseline / reference line" },
+    { "order": 8, "name": "yellow",         "hex": "#F0E442", "use": "fill / highlight only, dark outline required" }
+  ],
+  "status": {
+    "success": "#13795B",
+    "warning": "#A15C00",
+    "danger":  "#B42318",
+    "info":    "#175CD3",
+    "neutral": "#667085"
+  },
+  "themes": {
+    "neutral":     { "bg": "#FFFFFF", "text": "#171717" },
+    "warm-paper":  { "bg": "#FAF7F0", "text": "#2B2620" },
+    "solarized":   { "bg": "#FDF6E3", "text": "#073642" }
+  }
+}

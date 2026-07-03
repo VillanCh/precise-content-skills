@@ -1,0 +1,67 @@
+[
+  {
+    "script": "plot_benchmark.py",
+    "output": "p95-latency.png",
+    "formats": ["png", "svg"],
+    "args": [
+      "../benchmark/latency.csv",
+      "--kind", "bar",
+      "--x", "mode", "--y", "latency_ms",
+      "--series", "model", "--error", "ci95",
+      "--title", "P95 latency: baseline vs proposed",
+      "--ylabel", "P95 latency (ms)"
+    ]
+  },
+  {
+    "script": "plot_benchmark.py",
+    "output": "throughput-scaling.png",
+    "formats": ["png", "svg"],
+    "args": [
+      "../benchmark/scaling.csv",
+      "--kind", "line",
+      "--x", "concurrency", "--y", "throughput",
+      "--series", "method", "--error", "ci95",
+      "--title", "Throughput scaling by concurrency",
+      "--xlabel", "Concurrent workers",
+      "--ylabel", "Throughput (tasks/s)"
+    ]
+  },
+  {
+    "script": "plot_benchmark.py",
+    "output": "accuracy-latency.png",
+    "formats": ["png", "svg"],
+    "args": [
+      "../benchmark/tradeoff.csv",
+      "--kind", "scatter",
+      "--x", "p95_latency_ms", "--y", "accuracy",
+      "--series", "method",
+      "--title", "Accuracy-latency trade-off",
+      "--xlabel", "P95 latency (ms) down",
+      "--ylabel", "Accuracy (%) up"
+    ]
+  },
+  {
+    "script": "plot_latency.py",
+    "output": "latency-ecdf.png",
+    "formats": ["png", "svg"],
+    "args": [
+      "../benchmark/latency_raw.csv",
+      "--value", "latency_ms", "--group", "method",
+      "--kind", "ecdf",
+      "--title", "End-to-end latency distribution",
+      "--xlabel", "Latency (ms)"
+    ]
+  },
+  {
+    "script": "plot_memory.py",
+    "output": "peak-rss.png",
+    "formats": ["png", "svg"],
+    "args": [
+      "../benchmark/peak_rss.csv",
+      "--kind", "peak",
+      "--method", "method", "--value", "peak_rss_mb", "--error", "ci95",
+      "--unit", "MB",
+      "--title", "Peak RSS by method"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+method,peak_rss_mb,ci95
+Baseline,1420,35
+Proposed,1080,28
+Variant-A,1260,31
+Variant-B,1180,30

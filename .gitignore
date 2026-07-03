@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# precise-content-skills / .gitignore
+# 只跟踪 skill 本体（Markdown、脚本、设计令牌、示例数据）。
+# 排除生成产物、体积较大的二进制字体、本地缓存与凭据。
+# ---------------------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+.ipynb_checkpoints/
+
+# Matplotlib / 绘图缓存
+.matplotlib/
+*.pkl
+
+# 生成的图像产物（脚本可随时重建；examples/figures 下的示例产物用白名单显式保留）
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+!assets/palettes/*.svg
+!examples/figures/*.svg
+!examples/**/*.png
+
+# 二进制字体文件不入库，仅在 assets/fonts/README.md 中记录来源与授权
+assets/fonts/*.ttf
+assets/fonts/*.otf
+assets/fonts/*.woff
+assets/fonts/*.woff2
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# 凭据与本地配置（严禁入库）
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets.*

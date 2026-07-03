@@ -1,0 +1,242 @@
+/* ==========================================================================
+   precise-content-skills / design-tokens.css
+   严肃写作与可视化系统的设计令牌。
+   三套基调：Neutral Light（白底）、Warm Paper（米色，默认推荐）、Solarized Light。
+   通过 data-theme 属性切换；分类色、状态色、字体、间距三套通用。
+   规范详见 design/colors.md、typography.md、spacing.md。
+   ========================================================================== */
+
+:root {
+  /* ---- 基调：Neutral Light（默认） ---- */
+  --pc-bg: #ffffff;
+  --pc-bg-subtle: #f7f8fa;
+  --pc-text: #171717;
+  --pc-text-secondary: #59636e;
+  --pc-text-muted: #7c8793;
+  --pc-border: #d6dbe1;
+  --pc-grid: #e8ebef;
+  --pc-disabled: #a7afb8;
+
+  /* ---- 分类色（色盲友好，三套通用） ---- */
+  --pc-blue: #0072b2;        /* 主方法、主系列 */
+  --pc-vermillion: #d55e00;  /* 对照方法、警示 */
+  --pc-green: #009e73;       /* 第三系列、通过 */
+  --pc-purple: #cc79a7;      /* 第四系列 */
+  --pc-orange: #e69f00;      /* 第五系列 */
+  --pc-sky: #56b4e9;         /* 第六系列 */
+  --pc-black: #000000;       /* 基线、参考线 */
+  --pc-yellow: #f0e442;      /* 仅填充/高亮，配深色描边 */
+
+  /* ---- 状态色（三套通用，仅用于标记） ---- */
+  --pc-success: #13795b;
+  --pc-warning: #a15c00;
+  --pc-danger: #b42318;
+  --pc-info: #175cd3;
+  --pc-neutral: #667085;
+
+  /* ---- 版面宽度 ---- */
+  --pc-content-width: 880px;
+  --pc-wide-width: 1180px;
+  --pc-paragraph-width: 760px;
+
+  /* ---- 间距刻度（4px 基准） ---- */
+  --pc-space-1: 4px;
+  --pc-space-2: 8px;
+  --pc-space-3: 12px;
+  --pc-space-4: 16px;
+  --pc-space-6: 24px;
+  --pc-space-8: 32px;
+  --pc-space-12: 48px;
+  --pc-space-16: 64px;
+
+  /* ---- 字体族 ---- */
+  --pc-font-sans:
+    Arial, "Helvetica Neue", Helvetica,
+    "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --pc-font-serif:
+    "Source Serif 4", "Noto Serif CJK SC", "Source Han Serif SC",
+    Georgia, serif;
+  --pc-font-mono:
+    "IBM Plex Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+}
+
+/* ---- 基调：Warm Paper（米色，推荐用于长文/官网） ---- */
+[data-theme="warm-paper"] {
+  --pc-bg: #faf7f0;
+  --pc-bg-subtle: #f3eee3;
+  --pc-text: #2b2620;
+  --pc-text-secondary: #6b6255;
+  --pc-text-muted: #938974;
+  --pc-border: #e0d8c8;
+  --pc-grid: #ede6d8;
+  --pc-disabled: #b8af9c;
+}
+
+/* ---- 基调：Solarized Light（技术文档/开发者向） ---- */
+[data-theme="solarized-light"] {
+  --pc-bg: #fdf6e3;
+  --pc-bg-subtle: #eee8d5;
+  --pc-text: #073642;
+  --pc-text-secondary: #586e75;
+  --pc-text-muted: #93a1a1;
+  --pc-border: #d9d2c0;
+  --pc-grid: #e4decb;
+  --pc-disabled: #b6ae97;
+
+  /* Solarized 强调色，仅用于界面点缀（链接/标签/代码高亮），图表仍用分类色 */
+  --pc-accent-yellow: #b58900;
+  --pc-accent-orange: #cb4b16;
+  --pc-accent-red: #dc322f;
+  --pc-accent-magenta: #d33682;
+  --pc-accent-violet: #6c71c4;
+  --pc-accent-blue: #268bd2;
+  --pc-accent-cyan: #2aa198;
+  --pc-accent-green: #859900;
+}
+
+/* ==========================================================================
+   文档基础样式
+   ========================================================================== */
+
+.pc-document {
+  max-width: var(--pc-content-width);
+  margin: 0 auto;
+  padding: 0 var(--pc-space-4);
+  color: var(--pc-text);
+  background: var(--pc-bg);
+  font-family: var(--pc-font-serif);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.pc-document p {
+  max-width: var(--pc-paragraph-width);
+  margin: 0 0 var(--pc-space-6);
+}
+
+/* 标题、表格、图注使用无衬线以提升数据阅读效率 */
+.pc-document h1,
+.pc-document h2,
+.pc-document h3,
+.pc-document table,
+.pc-document figcaption {
+  font-family: var(--pc-font-sans);
+}
+
+.pc-document h1 {
+  font-size: 36px;
+  line-height: 1.25;
+  margin: var(--pc-space-12) 0 var(--pc-space-6);
+}
+
+.pc-document h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: var(--pc-space-12) 0 var(--pc-space-4);
+}
+
+.pc-document h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: var(--pc-space-8) 0 var(--pc-space-3);
+}
+
+.pc-document code,
+.pc-document pre {
+  font-family: var(--pc-font-mono);
+  background: var(--pc-bg-subtle);
+}
+
+/* ==========================================================================
+   表格：数字右对齐、等宽数字、横线分隔
+   ========================================================================== */
+
+.pc-document table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+  margin: var(--pc-space-6) 0;
+}
+
+.pc-document th {
+  background: var(--pc-bg-subtle);
+  border-bottom: 2px solid var(--pc-border);
+  text-align: left;
+}
+
+.pc-document td {
+  border-bottom: 1px solid var(--pc-grid);
+}
+
+.pc-document th,
+.pc-document td {
+  padding: var(--pc-space-2) var(--pc-space-3);
+}
+
+.pc-document td.numeric,
+.pc-document th.numeric {
+  text-align: right;
+}
+
+/* ==========================================================================
+   指标卡：名称+方向、核心值、相对变化、基线、样本量
+   ========================================================================== */
+
+.pc-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pc-space-1);
+  padding: var(--pc-space-4);
+  background: var(--pc-bg-subtle);
+  border: 1px solid var(--pc-border);
+  border-radius: 6px;
+  font-family: var(--pc-font-sans);
+  max-width: 260px;
+}
+
+.pc-metric-card .pc-metric-name {
+  color: var(--pc-text-secondary);
+  font-size: 14px;
+}
+
+.pc-metric-card .pc-metric-value {
+  color: var(--pc-text);
+  font-size: 30px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.pc-metric-card .pc-metric-delta,
+.pc-metric-card .pc-metric-baseline,
+.pc-metric-card .pc-metric-n {
+  color: var(--pc-text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* 状态标签：配合文字，不单独依赖颜色 */
+.pc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pc-space-1);
+  padding: 2px var(--pc-space-2);
+  border-radius: 4px;
+  font-family: var(--pc-font-sans);
+  font-size: 12px;
+  border: 1px solid currentColor;
+}
+
+.pc-tag.is-success { color: var(--pc-success); }
+.pc-tag.is-warning { color: var(--pc-warning); }
+.pc-tag.is-danger  { color: var(--pc-danger); }
+.pc-tag.is-info    { color: var(--pc-info); }
+.pc-tag.is-neutral { color: var(--pc-neutral); }
+
+/* 图注 */
+.pc-document figure { margin: var(--pc-space-8) 0; }
+.pc-document figcaption {
+  color: var(--pc-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: var(--pc-space-3);
+}

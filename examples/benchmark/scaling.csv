@@ -1,0 +1,9 @@
+concurrency,method,throughput,ci95
+1,Baseline,95,3
+8,Baseline,610,12
+16,Baseline,1080,20
+32,Baseline,1520,28
+1,Proposed,110,3
+8,Proposed,780,14
+16,Proposed,1450,22
+32,Proposed,2180,30

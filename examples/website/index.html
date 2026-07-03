@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  示例：使用 design/design-tokens.css 的 Benchmark 页面。
+  展示 Warm Paper（米色）基调、指标卡、结果表与图注。
+  数据为合成示例，仅用于演示视觉风格。
+  切换基调：修改 <html> 的 data-theme 为 warm-paper / solarized-light，或删除以使用默认白底。
+-->
+<html lang="zh-CN" data-theme="warm-paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>增量解析延迟评估 — Benchmark 示例</title>
+  <link rel="stylesheet" href="../../design/design-tokens.css" />
+  <style>
+    body { margin: 0; background: var(--pc-bg); }
+    .pc-metrics { display: flex; gap: var(--pc-space-6); flex-wrap: wrap; margin: var(--pc-space-8) 0; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--pc-border); border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <main class="pc-document">
+    <h1>增量解析在 32 并发下的端到端延迟评估</h1>
+    <p>
+      本页评估增量解析在 32 并发下对端到端延迟与峰值内存的影响。在本示例合成数据条件下，
+      P95 延迟相对基线下降 31.0%，峰值内存下降约 24%。结论限于本示例数据集与并发参数。
+    </p>
+
+    <h2>核心指标</h2>
+    <div class="pc-metrics">
+      <div class="pc-metric-card">
+        <span class="pc-metric-name">P95 latency ↓</span>
+        <span class="pc-metric-value">127 ms</span>
+        <span class="pc-metric-delta">−57 ms / −31.0% vs baseline</span>
+        <span class="pc-metric-baseline">Baseline: 184 ms</span>
+        <span class="pc-metric-n">n = 30 runs, 95% CI</span>
+      </div>
+      <div class="pc-metric-card">
+        <span class="pc-metric-name">Peak RSS ↓</span>
+        <span class="pc-metric-value">1.08 GB</span>
+        <span class="pc-metric-delta">−0.34 GB / −24.0% vs baseline</span>
+        <span class="pc-metric-baseline">Baseline: 1.42 GB</span>
+        <span class="pc-metric-n">n = 30 runs, 95% CI</span>
+      </div>
+    </div>
+
+    <h2>主结果表</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th class="numeric">P95 latency (cold) ↓</th>
+          <th class="numeric">Peak RSS ↓</th>
+          <th class="numeric">Runs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline</td><td class="numeric">184 ms</td><td class="numeric">1.42 GB</td><td class="numeric">30</td></tr>
+        <tr><td>Proposed</td><td class="numeric"><strong>127 ms</strong></td><td class="numeric"><strong>1.08 GB</strong></td><td class="numeric">30</td></tr>
+      </tbody>
+    </table>
+
+    <h2>延迟分布</h2>
+    <figure>
+      <img src="../figures/latency-ecdf.png"
+           alt="端到端延迟分布 ECDF，Proposed 整体左移且尾部更短" />
+      <figcaption>
+        图 1｜端到端延迟分布。两方法各 200 个原始观测；虚线标注整体 P50、P95、P99。数据为合成示例。
+      </figcaption>
+    </figure>
+
+    <p>
+      <span class="pc-tag is-success">通过</span>
+      <span class="pc-tag is-info">主要操作</span>
+      <span class="pc-tag is-warning">数据待补</span>
+      <span class="pc-tag is-neutral">未评估</span>
+    </p>
+  </main>
+</body>
+</html>
